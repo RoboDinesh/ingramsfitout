@@ -1,0 +1,172 @@
+/* Services.css */
+.page-header {
+  position: relative;
+  height: 40vh;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  margin-top: 50px; /* offset for navbar roughly */
+}
+
+.page-header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 17, 17, 0.7);
+  z-index: -1;
+}
+
+.page-header h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.page-header h1 span {
+  color: var(--primary);
+}
+
+.services-details {
+  padding: 6rem 0;
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 8rem;
+  scroll-margin-top: 100px; /* For anchor links */
+}
+
+.service-row:last-child {
+  margin-bottom: 0;
+}
+
+.service-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.service-image-col {
+  flex: 1;
+}
+
+.service-image-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.service-image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.service-icon-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--primary);
+  color: white;
+  padding: 1.5rem;
+  border-top-left-radius: 12px;
+}
+
+.service-row.reverse .service-icon-badge {
+  right: auto;
+  left: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 12px;
+}
+
+.service-text-col {
+  flex: 1;
+}
+
+.service-text-col h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background-color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.service-description {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.features-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.service-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.service-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.check-icon {
+  color: var(--primary);
+}
+
+@media (max-width: 992px) {
+  .service-row, .service-row.reverse {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .service-image-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2.5rem;
+  }
+  .service-text-col h2 {
+    font-size: 2rem;
+  }
+  .service-features {
+    grid-template-columns: 1fr;
+  }
+}
