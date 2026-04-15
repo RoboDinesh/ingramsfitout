@@ -33,7 +33,11 @@ const Navbar = () => {
       <nav className="main-nav">
         <div className="container nav-inner">
           <Link to="/" className="logo">
-            INGRAMS <span className="logo-accent">FITOUT</span>
+            <img 
+              src="https://ingramsfitout.com.au/wp-content/uploads/2021/04/logo_black.png" 
+              alt="Ingrams Fitout Logo" 
+              className="logo-img"
+            />
           </Link>
 
           {/* Desktop Menu */}

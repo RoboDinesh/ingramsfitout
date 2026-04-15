@@ -1,0 +1,75 @@
+.accreditations-section {
+  padding: 8rem 0;
+  background-color: var(--dark-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.accreditations-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.accreditations-header h2 {
+  font-size: 3rem;
+  color: var(--text-light);
+  margin-top: 1rem;
+}
+
+.accreditations-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6rem;
+  flex-wrap: wrap;
+}
+
+.partner-logo-wrap {
+  width: 180px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.partner-logo-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%) invert(1) brightness(2) opacity(0.6);
+  mix-blend-mode: screen;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.partner-logo-wrap:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.partner-logo-wrap:hover img {
+  filter: grayscale(0%) invert(0) brightness(1) opacity(1);
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 1024px) {
+  .accreditations-grid {
+    gap: 4rem;
+  }
+  .partner-logo-wrap {
+    width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .accreditations-section {
+    padding: 5rem 0;
+  }
+  .accreditations-header h2 {
+    font-size: 2rem;
+  }
+  .accreditations-grid {
+    gap: 3rem;
+  }
+  .partner-logo-wrap {
+    width: 120px;
+  }
+}

@@ -20,20 +20,20 @@
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--text-light);
   display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
+  align-items: center;
 }
 
-.logo-accent {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--text-muted);
+.logo-img {
+  height: 35px;
+  width: auto;
+  /* Invert black to white for the dark luxury aesthetic */
+  filter: invert(1) brightness(100);
+  transition: opacity 0.3s ease;
+}
+
+.logo-img:hover {
+  opacity: 0.8;
 }
 
 .desktop-menu {

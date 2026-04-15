@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Lightbulb, Wrench, Shield, Award } from 'lucide-react';
+import detailImg from '../assets/detail.png';
 import './About.css';
 
 const About = () => {
@@ -15,45 +15,58 @@ const About = () => {
     { number: '100%', label: 'Commitment' },
   ];
 
-  const values = [
-    { icon: <Lightbulb size={32}/>, title: 'Innovation', desc: 'Modern techniques combined with heritage craftsmanship.' },
-    { icon: <Wrench size={32}/>, title: 'Quality', desc: 'Precision fine joinery and top-tier construction materials.' },
-    { icon: <Shield size={32}/>, title: 'Reliability', desc: 'Delivering on time and within budget, every single time.' },
-    { icon: <Award size={32}/>, title: 'Excellence', desc: 'Award-winning service recognized by industry leaders.' },
-  ];
-
   return (
     <div className="page about-page">
-      <section className="page-header">
-        <div className="page-header-bg" style={{backgroundImage: "url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop')"}}></div>
+      <section className="about-hero">
         <div className="container">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div 
+            className="about-hero-text"
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            About <span>Ingrams</span>
-          </motion.h1>
+            <span className="section-label">[ OUR HERITAGE ]</span>
+            <h1 className="section-title" style={{ fontSize: '4.5rem', maxWidth: '900px' }}>
+              Tradition Meets <br/>
+              <span>Modern Precision</span>
+            </h1>
+          </motion.div>
         </div>
       </section>
 
-      <section className="section about-history">
+      <section className="section about-content section-light">
         <div className="container">
-          <div className="history-grid">
+          <div className="about-grid">
             <motion.div 
-              className="history-text"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              className="about-image-wrapper"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="section-title">Our Heritage</h2>
-              <p>
-                Established in 1945, Ingrams Australia has grown from a humble joinery workshop to a dominant player in the shopfitting and construction industry. For over 70 years, we have brought our clients' beautiful thoughts to reality.
+              <img src={detailImg} alt="Ingrams Architecture" className="about-img" />
+            </motion.div>
+
+            <motion.div 
+              className="about-text-block"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            >
+              <h2 style={{ fontFamily: 'Playfair Display', fontSize: '2.5rem', marginBottom: '2rem' }}>
+                A legacy of dominant players in the industry.
+              </h2>
+              <p className="about-paragraph">
+                From conception to completion…From that beautiful thought that can grow to be your future. You know your trade but can only articulate what you mean. 
               </p>
-              <p>
-                Our growth has moved us into the national and export market, allowing us to work with some of the largest players in the industry. With a team of highly skilled cabinet makers, craftsmen, project managers, and tradesmen, we excel in delivering premium commercial, residential, and retail spaces.
+              <p className="about-paragraph">
+                Ingrams growth has moved us into the export market which allows us to work with some of the dominant players in the industry. With size and capability, we bring together the skills necessary for successful completion.
               </p>
+              <p className="about-paragraph">
+                One of the toughest areas of the building industry is shop-fitting and fine joinery. We pride ourselves on our ability to bring a record of excellence to every project we undertake.
+              </p>
+
               <div className="stats-grid">
                 {stats.map((stat, i) => (
                   <div className="stat-box" key={i}>
@@ -63,40 +76,6 @@ const About = () => {
                 ))}
               </div>
             </motion.div>
-            
-            <motion.div 
-              className="history-image"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <img src="https://images.unsplash.com/photo-1416339134316-0e91dc9ded92?q=80&w=1000&auto=format&fit=crop" alt="Ingrams Workshop" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section about-values section-dark">
-        <div className="container">
-          <div className="text-center">
-            <h2 className="section-title">Why Choose Us</h2>
-          </div>
-          <div className="values-grid">
-            {values.map((val, i) => (
-              <motion.div 
-                className="value-card" 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <div className="value-icon">{val.icon}</div>
-                <h3>{val.title}</h3>
-                <p>{val.desc}</p>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>

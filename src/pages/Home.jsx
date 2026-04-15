@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Hero from '../components/Hero';
 import ServicesPreview from '../components/ServicesPreview';
+import Accreditations from '../components/Accreditations';
 
 const Home = () => {
   useEffect(() => {
@@ -11,7 +12,7 @@ const Home = () => {
     <div className="page home-page">
       <Hero />
       <ServicesPreview />
-      {/* We will add Accreditations Marquee here if needed, but keeping it simple and premium for now */}
+      <Accreditations />
     </div>
   );
 };
